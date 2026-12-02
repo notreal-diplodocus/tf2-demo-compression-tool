@@ -1,0 +1,10 @@
+[package]
+name = "dkca"
+version = "0.1.0"
+edition = "2024"
+description = "Structure-aware lossless compressor for TF2 demo files"
+
+[dependencies]
+
+[profile.release]
+debug = false
