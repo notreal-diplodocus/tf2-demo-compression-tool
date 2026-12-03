@@ -5,23 +5,14 @@ Lossless compressor for Team Fortress 2 demo files (`.dem`). It shrinks a demo t
 ## Usage
 
 ```
-dkca [-r] [-t N] <file or folder>...
+dkca demo.dem          # compress to demo.dkca
+dkca demo.dkca         # decompress to demo.dem
+dkca demos/            # every demo in a folder, subfolders too
+dkca -t 16 demo.dem    # use 16 threads
+dkca -r demo.dem       # delete the original afterwards
 ```
 
-| Input | Result |
-|---|---|
-| `demo.dem` | writes `demo.dkca` beside it |
-| `demo.dkca` | writes `demo.dem` beside it |
-| folder | every `.dem` and `.dkca` inside, subfolders included |
-
-| Option | Meaning |
-|---|---|
-| `-t N` | worker threads (default 1). Output is identical for any `N`. |
-| `-r` | delete the original once the new file is written |
-
-Existing outputs are skipped. Every compressed file is decoded and compared with the original before it is written. Dropping files or folders onto `dkca.exe` does the same as passing them on the command line.
-
-Build with `cargo build --release`.
+Or drag files and folders onto `dkca.exe`. Build with `cargo build --release`.
 
 ## Performance
 
@@ -29,7 +20,7 @@ Measured on a Ryzen 7 9800X3D (8 cores, 16 threads). Times are the best of two r
 
 | Demo | Original | Compressed | Ratio | Compress, 1 thread | Compress, 16 threads | Decompress, 1 thread | Decompress, 16 threads |
 |---|---|---|---|---|---|---|---|
-| Large (plr_hightower) | 319.0 MB | 42.9 MB | 13.4% | 10.13 s | 2.07 s | 5.01 s | 0.79 s |
+| Large | 319.0 MB | 42.9 MB | 13.4% | 10.13 s | 2.07 s | 5.01 s | 0.79 s |
 | Large | 184.8 MB | 26.0 MB | 14.0% | 6.10 s | 1.12 s | 2.89 s | 0.44 s |
 | Medium | 54.5 MB | 7.2 MB | 13.2% | 1.69 s | 0.64 s | 0.84 s | 0.31 s |
 | Medium | 31.7 MB | 4.3 MB | 13.5% | 0.99 s | 0.57 s | 0.53 s | 0.28 s |
