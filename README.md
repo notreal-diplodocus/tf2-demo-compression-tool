@@ -25,13 +25,14 @@ Measured on a Ryzen 7 9800X3D (8 cores, 16 threads). Times are the best of two r
 | Medium | 54.5 MB | 7.2 MB | 13.2% | 1.69 s | 0.64 s | 0.84 s | 0.31 s |
 | Medium | 31.7 MB | 4.3 MB | 13.5% | 0.99 s | 0.57 s | 0.53 s | 0.28 s |
 
-Full set of 159 distinct demos, compressed with 16 threads:
+Full set of 6,019 demos, compressed on a Threadripper 3970X (32 cores, 64 threads), 64 demos at a time:
 
 | | Total |
 |---|---|
-| Before | 6.08 GB |
-| After | 0.89 GB |
-| Ratio | 14.6% (85.4% saved) |
+| Before | 194.06 GB |
+| After | 27.87 GB |
+| Ratio | 14.4% (85.6% saved) |
+| Time | 8 min 8 s (about 400 MB/s), including the round-trip check of every file |
 
 ## How it works
 
